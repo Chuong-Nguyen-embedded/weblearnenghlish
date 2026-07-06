@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -6,82 +6,176 @@
   <title>Web học từ vựng tiếng Anh</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>English Vocabulary App</h1>
-      <p>Học từ vựng bằng flashcard, quiz và phát âm</p>
+<body class="auth-locked">
+  <section id="loginScreen" class="login-screen">
+    <div class="login-brand">Khánh Chương</div>
+    <form id="loginForm" class="login-box">
+      <p class="eyebrow">Private Access</p>
+      <h1>Nhập mã truy cập</h1>
+      <p class="login-copy">Vui lòng nhập mã số được cấp để sử dụng web học tiếng Anh.</p>
+      <input id="accessCodeInput" type="password" placeholder="Mã truy cập" autocomplete="one-time-code" required />
+      <button type="submit">Vào học</button>
+      <p id="loginMessage" class="login-message"></p>
+    </form>
+  </section>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">English Vocabulary App</p>
+        <h1>Học từ vựng tiếng Anh mỗi ngày</h1>
+        <p>Luyện từ mới bằng flashcard, danh sách cá nhân, phát âm và quiz kiểm tra nhanh.</p>
+      </div>
     </header>
 
-    <section class="stats">
-      <div>
-        <h2 id="totalWords">0</h2>
-        <p>Tổng số từ</p>
-      </div>
-      <div>
-        <h2 id="learnedWords">0</h2>
-        <p>Đã thuộc</p>
-      </div>
-      <div>
-        <h2 id="reviewWords">0</h2>
-        <p>Cần ôn</p>
-      </div>
-    </section>
+    <nav class="tabs" aria-label="Chức năng học">
+      <button class="tab-button active" data-tab="learn">Học từ</button>
+      <button class="tab-button" data-tab="add">Thêm từ</button>
+      <button class="tab-button" data-tab="list">Danh sách</button>
+      <button class="tab-button" data-tab="quiz">Kiểm tra</button>
+      <button class="tab-button" data-tab="stats">Thống kê</button>
+    </nav>
 
-    <section class="card">
-      <h2>Thêm từ mới</h2>
+    <main>
+      <section id="learn" class="panel active">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Flashcard</p>
+            <h2>Ô học từ</h2>
+          </div>
+          <span id="cardCounter" class="pill">0/0</span>
+        </div>
 
-      <form id="wordForm">
-        <input id="englishInput" type="text" placeholder="Từ tiếng Anh, ví dụ: responsibility" required />
-        <input id="vietnameseInput" type="text" placeholder="Nghĩa tiếng Việt, ví dụ: trách nhiệm" required />
-        <input id="pronounceInput" type="text" placeholder="Phiên âm, ví dụ: /rɪˌspɒnsəˈbɪləti/" />
-        <input id="exampleInput" type="text" placeholder="Ví dụ tiếng Anh" />
+        <div id="flashcard" class="flashcard">
+          <p class="small-text">Bấm vào thẻ để xem nghĩa</p>
+          <h2 id="flashEnglish">Chưa có từ</h2>
+          <p id="flashPronounce"></p>
+          <p id="flashVietnamese" class="hidden"></p>
+          <p id="flashExample"></p>
+        </div>
 
-        <select id="topicInput">
-          <option value="Daily">Daily</option>
-          <option value="Interview">Interview</option>
-          <option value="Automotive">Automotive</option>
-          <option value="Embedded">Embedded</option>
-          <option value="Work">Work</option>
-        </select>
+        <div class="button-row">
+          <button type="button" onclick="prevCard()">Trước</button>
+          <button type="button" onclick="speakCurrentWord()">Nghe</button>
+          <button type="button" onclick="nextCard()">Tiếp</button>
+          <button type="button" onclick="markLearned()">Đã thuộc</button>
+          <button type="button" class="secondary" onclick="markReview()">Cần ôn</button>
+        </div>
+      </section>
 
-        <button type="submit">Lưu từ</button>
-      </form>
-    </section>
+      <section id="add" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Vocabulary</p>
+            <h2 id="formTitle">Ô thêm từ mới</h2>
+          </div>
+        </div>
 
-    <section class="card">
-      <h2>Danh sách từ vựng</h2>
-      <input id="searchInput" type="text" placeholder="Tìm kiếm từ..." />
-      <div id="wordList"></div>
-    </section>
+        <form id="wordForm">
+          <input id="englishInput" type="text" placeholder="Từ tiếng Anh, ví dụ: responsibility" required />
+          <div class="smart-actions">
+            <button class="smart-button" type="button" onclick="fillSmartWord()">Gợi ý thông minh</button>
+            <span id="smartHint">Nhập từ tiếng Anh, web sẽ gợi ý và tự điền nghĩa.</span>
+          </div>
+          <div id="smartSuggestions" class="smart-suggestions hidden"></div>
+          <input id="vietnameseInput" type="text" placeholder="Nghĩa tiếng Việt sẽ được tự điền, ví dụ: trách nhiệm" />
+          <input id="pronounceInput" type="text" placeholder="Phiên âm, ví dụ: /rɪˌspɒnsəˈbɪləti/" />
+          <input id="synonymsInput" type="text" placeholder="Từ đồng nghĩa, ví dụ: duty, obligation" />
+          <textarea id="exampleInput" rows="3" placeholder="Câu ví dụ có dùng từ này, ví dụ: He has a strong sense of responsibility." required></textarea>
 
-    <section class="card">
-      <h2>Flashcard</h2>
+          <select id="topicInput">
+            <option value="Daily">Daily</option>
+            <option value="Interview">Interview</option>
+            <option value="Automotive">Automotive</option>
+            <option value="Embedded">Embedded</option>
+            <option value="Work">Work</option>
+          </select>
 
-      <div id="flashcard" class="flashcard">
-        <p class="small-text">Bấm vào thẻ để xem nghĩa</p>
-        <h2 id="flashEnglish">Chưa có từ</h2>
-        <p id="flashVietnamese" class="hidden"></p>
-        <p id="flashExample"></p>
-      </div>
+          <div class="button-row form-actions">
+            <button id="saveButton" type="submit">Lưu từ</button>
+            <button id="cancelEditButton" class="secondary hidden" type="button" onclick="cancelEdit()">Hủy sửa</button>
+          </div>
+        </form>
+      </section>
 
-      <div class="buttons">
-        <button onclick="prevCard()">← Trước</button>
-        <button onclick="speakCurrentWord()">🔊 Nghe</button>
-        <button onclick="nextCard()">Tiếp →</button>
-        <button onclick="markLearned()">Đã thuộc</button>
-      </div>
-    </section>
+      <section id="list" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">My words</p>
+            <h2>Ô danh sách từ đã thêm</h2>
+          </div>
+        </div>
 
-    <section class="card">
-      <h2>Quiz kiểm tra</h2>
-      <p id="quizQuestion">Cần ít nhất 4 từ để tạo quiz.</p>
-      <div id="quizOptions"></div>
-      <p id="quizResult"></p>
-      <button onclick="createQuiz()">Tạo câu hỏi mới</button>
-    </section>
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Tìm kiếm từ, nghĩa hoặc chủ đề..." />
+          <select id="topicFilter">
+            <option value="All">Tất cả chủ đề</option>
+            <option value="Daily">Daily</option>
+            <option value="Interview">Interview</option>
+            <option value="Automotive">Automotive</option>
+            <option value="Embedded">Embedded</option>
+            <option value="Work">Work</option>
+          </select>
+        </div>
+
+        <div id="wordList" class="word-list"></div>
+      </section>
+
+      <section id="quiz" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Quiz</p>
+            <h2>Ô kiểm tra</h2>
+          </div>
+          <span id="quizScore" class="pill">Đúng 0 / Sai 0</span>
+        </div>
+
+        <p id="quizQuestion" class="quiz-question">Cần ít nhất 4 từ để tạo quiz.</p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizResult" class="quiz-result"></p>
+        <button type="button" onclick="createQuiz()">Tạo câu hỏi mới</button>
+      </section>
+
+      <section id="stats" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Progress</p>
+            <h2>Ô thống kê</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3 id="totalWords">0</h3>
+            <p>Tổng số từ</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="learnedWords">0</h3>
+            <p>Đã thuộc</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="reviewWords">0</h3>
+            <p>Cần ôn</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="progressPercent">0%</h3>
+            <p>Hoàn thành</p>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
