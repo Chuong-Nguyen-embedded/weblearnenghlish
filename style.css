@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+  color: #1f2937;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 0;
+}
+
+header {
+  text-align: center;
+  background: #4f46e5;
+  color: white;
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stats div {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.stats h2 {
+  color: #4f46e5;
+  font-size: 36px;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+select {
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #3730a3;
+}
+
+#searchInput {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.word-item {
+  border: 1px solid #e5e7eb;
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.word-item h3 {
+  color: #4f46e5;
+  margin: 0 0 8px;
+}
+
+.word-item p {
+  margin: 6px 0;
+}
+
+.word-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.word-actions button {
+  background: #111827;
+}
+
+.word-actions .delete-btn {
+  background: #dc2626;
+}
+
+.flashcard {
+  min-height: 260px;
+  border: 2px dashed #4f46e5;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
+  padding: 25px;
+  margin-bottom: 15px;
+}
+
+.flashcard h2 {
+  font-size: 42px;
+  color: #4f46e5;
+}
+
+#flashVietnamese {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+#flashExample {
+  font-style: italic;
+  color: #4b5563;
+}
+
+.hidden {
+  display: none;
+}
+
+.small-text {
+  color: #6b7280;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#quizOptions {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.quiz-option {
+  background: #f8fafc;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  background: #dbeafe;
+}
+
+@media (max-width: 700px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .flashcard h2 {
+    font-size: 32px;
+  }
+}
