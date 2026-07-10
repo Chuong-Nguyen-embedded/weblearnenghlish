@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -11,10 +11,11 @@
     <div class="login-brand">Khánh Chương</div>
     <form id="loginForm" class="login-box">
       <p class="eyebrow">Private Access</p>
-      <h1>Nhập mã truy cập</h1>
-      <p class="login-copy">Vui lòng nhập mã số được cấp để sử dụng web học tiếng Anh.</p>
+      <h1 id="loginTitle">Nhập mã truy cập</h1>
+      <p id="loginCopy" class="login-copy">Vui lòng nhập mã số được cấp để sử dụng web học tiếng Anh.</p>
       <input id="accessCodeInput" type="password" placeholder="Mã truy cập" autocomplete="one-time-code" required />
-      <button type="submit">Vào học</button>
+      <input id="userNameInput" class="hidden" type="text" placeholder="Tên người dùng, ví dụ: Chương" autocomplete="name" />
+      <button id="loginSubmitButton" type="submit">Vào học</button>
       <p id="loginMessage" class="login-message"></p>
     </form>
   </section>
@@ -22,17 +23,19 @@
     <header class="hero">
       <div>
         <p class="eyebrow">English Vocabulary App</p>
-        <h1>Học từ vựng tiếng Anh mỗi ngày</h1>
-        <p>Luyện từ mới bằng flashcard, danh sách cá nhân, phát âm và quiz kiểm tra nhanh.</p>
+        <h1>Học TOEIC & Embedded mỗi ngày</h1>
+        <p id="userGreeting" class="user-greeting"></p>
+        <p>Flashcard cá nhân hóa, kho từ dùng chung, ví dụ có dịch và lộ trình ôn tập rõ ràng.</p>
       </div>
     </header>
 
     <nav class="tabs" aria-label="Chức năng học">
-      <button class="tab-button active" data-tab="learn">Học từ</button>
-      <button class="tab-button" data-tab="add">Thêm từ</button>
-      <button class="tab-button" data-tab="list">Danh sách</button>
-      <button class="tab-button" data-tab="quiz">Kiểm tra</button>
-      <button class="tab-button" data-tab="stats">Thống kê</button>
+      <button class="tab-button active" data-tab="learn">Học</button>
+      <button class="tab-button" data-tab="add">Thêm</button>
+      <button class="tab-button" data-tab="list">Kho từ</button>
+      <button class="tab-button" data-tab="quiz">Quiz</button>
+      <button class="tab-button" data-tab="ipa">IPA</button>
+      <button class="tab-button" data-tab="stats">Tiến độ</button>
     </nav>
 
     <main>
@@ -40,19 +43,26 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">Flashcard</p>
-            <h2>Ô học từ</h2>
+            <h2>Flashcard hôm nay</h2>
           </div>
           <span id="cardCounter" class="pill">0/0</span>
         </div>
 
         <div id="flashcard" class="flashcard">
-          <p class="small-text">Bấm vào thẻ để xem nghĩa</p>
+          <p class="small-text">Bấm thẻ hoặc nhấn Space để xem nghĩa</p>
           <h2 id="flashEnglish">Chưa có từ</h2>
           <p id="flashPronounce"></p>
           <p id="flashVietnamese" class="hidden"></p>
-          <p id="flashExample"></p>
+          <p id="flashExample" class="hidden"></p>
         </div>
-
+        <div class="shortcut-strip" aria-label="Phím tắt học từ">
+          <span class="keyboard-chip">Space</span><span>Lật nghĩa</span>
+          <span class="keyboard-chip">←</span><span>Trước</span>
+          <span class="keyboard-chip">→</span><span>Tiếp</span>
+          <span class="keyboard-chip">N</span><span>Nghe</span>
+          <span class="keyboard-chip">1</span><span>Đã thuộc</span>
+          <span class="keyboard-chip">2</span><span>Cần ôn</span>
+        </div>
         <div class="button-row">
           <button type="button" onclick="prevCard()">Trước</button>
           <button type="button" onclick="speakCurrentWord()">Nghe</button>
@@ -66,12 +76,13 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">Vocabulary</p>
-            <h2 id="formTitle">Ô thêm từ mới</h2>
+            <h2 id="formTitle">Thêm từ mới</h2>
           </div>
         </div>
 
         <form id="wordForm">
           <input id="englishInput" type="text" placeholder="Từ tiếng Anh, ví dụ: responsibility" required />
+          <input id="imageUrlInput" type="hidden" />
           <div class="smart-actions">
             <button class="smart-button" type="button" onclick="fillSmartWord()">Gợi ý thông minh</button>
             <span id="smartHint">Nhập từ tiếng Anh, web sẽ gợi ý và tự điền nghĩa.</span>
@@ -79,14 +90,31 @@
           <div id="smartSuggestions" class="smart-suggestions hidden"></div>
           <input id="vietnameseInput" type="text" placeholder="Nghĩa tiếng Việt sẽ được tự điền, ví dụ: trách nhiệm" />
           <input id="pronounceInput" type="text" placeholder="Phiên âm, ví dụ: /rɪˌspɒnsəˈbɪləti/" />
-          <input id="synonymsInput" type="text" placeholder="Từ đồng nghĩa, ví dụ: duty, obligation" />
+          <input id="synonymsInput" type="text" placeholder="Từ đồng nghĩa đã kiểm chứng, ví dụ: duty, obligation" />
+          <select id="partOfSpeechInput" required>
+            <option value="">Chọn loại từ</option>
+            <option value="noun">Danh từ (noun)</option>
+            <option value="verb">Động từ (verb)</option>
+            <option value="adjective">Tính từ (adjective)</option>
+            <option value="adverb">Trạng từ (adverb)</option>
+            <option value="phrase">Cụm từ (phrase)</option>
+            <option value="other">Khác</option>
+          </select>
+          <div class="word-family-grid">
+            <input id="nounFormInput" type="text" placeholder="Dạng danh từ, ví dụ: responsibility" />
+            <input id="verbFormInput" type="text" placeholder="Dạng động từ, ví dụ: respond" />
+            <input id="adjectiveFormInput" type="text" placeholder="Dạng tính từ, ví dụ: responsible" />
+            <input id="adverbFormInput" type="text" placeholder="Dạng trạng từ, ví dụ: responsibly" />
+          </div>
           <textarea id="exampleInput" rows="3" placeholder="Câu ví dụ có dùng từ này, ví dụ: He has a strong sense of responsibility." required></textarea>
+          <textarea id="exampleVietnameseInput" rows="2" placeholder="Dịch nghĩa câu ví dụ, ví dụ: Anh ấy có tinh thần trách nhiệm cao."></textarea>
 
           <select id="topicInput">
             <option value="Daily">Daily</option>
             <option value="Interview">Interview</option>
             <option value="Automotive">Automotive</option>
             <option value="Embedded">Embedded</option>
+            <option value="TOEIC - Embedded">TOEIC - Embedded</option>
             <option value="Work">Work</option>
           </select>
 
@@ -101,7 +129,7 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">My words</p>
-            <h2>Ô danh sách từ đã thêm</h2>
+            <h2>Kho từ của bạn</h2>
           </div>
         </div>
 
@@ -113,6 +141,7 @@
             <option value="Interview">Interview</option>
             <option value="Automotive">Automotive</option>
             <option value="Embedded">Embedded</option>
+            <option value="TOEIC - Embedded">TOEIC - Embedded</option>
             <option value="Work">Work</option>
           </select>
         </div>
@@ -124,22 +153,46 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">Quiz</p>
-            <h2>Ô kiểm tra</h2>
+            <h2>Quiz nhanh</h2>
           </div>
           <span id="quizScore" class="pill">Đúng 0 / Sai 0</span>
         </div>
 
+        <div class="quiz-mode-row" aria-label="Chọn kiểu quiz">
+          <button id="quizModeEnglish" class="quiz-mode-button active" type="button" onclick="setQuizMode('english')">Nghĩa → Từ</button>
+          <button id="quizModeVietnamese" class="quiz-mode-button" type="button" onclick="setQuizMode('vietnamese')">Từ → Nghĩa</button>
+        </div>
         <p id="quizQuestion" class="quiz-question">Cần ít nhất 4 từ để tạo quiz.</p>
         <div id="quizOptions" class="quiz-options"></div>
         <p id="quizResult" class="quiz-result"></p>
         <button type="button" onclick="createQuiz()">Tạo câu hỏi mới</button>
       </section>
 
+
+      <section id="ipa" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Pronunciation</p>
+            <h2>Học bảng IPA</h2>
+          </div>
+          <span class="pill">44 âm IPA</span>
+        </div>
+
+        <div class="ipa-hero">
+          <div>
+            <h3>Nghe âm đơn, nhìn ký hiệu, nhớ bằng từ ví dụ</h3>
+            <p>Bấm Nghe âm để phát audio từ IPA Chart của International Phonetic Association; từ ví dụ chỉ để bạn nhớ âm xuất hiện trong từ nào.</p>
+          </div>
+          <button type="button" class="secondary" onclick="playIpaGroupSample()">Nghe mẫu nhanh</button>
+        </div>
+
+        <div id="ipaBoard" class="ipa-board"></div>
+      </section>
       <section id="stats" class="panel">
         <div class="panel-heading">
           <div>
             <p class="eyebrow">Progress</p>
-            <h2>Ô thống kê</h2>
+            <h2>Tiến độ học</h2>
           </div>
         </div>
 
@@ -169,9 +222,15 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=lookup-v22-ipa-official-audio"></script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
